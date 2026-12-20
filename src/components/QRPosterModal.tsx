@@ -186,20 +186,39 @@ export const QRPosterModal: React.FC<QRPosterModalProps> = ({
 
       // Top emerald banner
       ctx.fillStyle = '#065F46';
-      ctx.fillRect(48, 48, W - 96, 260);
+      ctx.fillRect(48, 48, W - 96, 280);
+
+      // Draw brand mascot logo inside white circle badge on banner
+      try {
+        const logoImg = new Image();
+        logoImg.src = './logo-sayurmampir.png';
+        await new Promise<void>((resolve, reject) => {
+          logoImg.onload = () => resolve();
+          logoImg.onerror = () => reject(new Error('logo load failed'));
+        });
+        ctx.save();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(210, 188, 92, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        ctx.drawImage(logoImg, 130, 108, 160, 160);
+      } catch {
+        // Skip logo gracefully if unavailable
+      }
 
       ctx.fillStyle = '#A7F3D0';
       ctx.font = '600 28px "Plus Jakarta Sans", system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(copy.kicker, W / 2, 124);
+      ctx.fillText(copy.kicker, W / 2 + 65, 134);
 
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 68px "Plus Jakarta Sans", system-ui, sans-serif';
-      ctx.fillText('SayurMampir', W / 2, 206);
+      ctx.font = '800 66px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.fillText('SayurMampir', W / 2 + 65, 214);
 
       ctx.fillStyle = '#ECFDF5';
       ctx.font = '500 28px "DM Sans", system-ui, sans-serif';
-      ctx.fillText(areaName.trim() || 'Sayur Keliling Ala Ojol', W / 2, 264);
+      ctx.fillText(areaName.trim() || 'Sayur Keliling Ala Ojol', W / 2 + 65, 272);
 
       // Headline wrapped
       ctx.fillStyle = '#0F172A';
@@ -449,14 +468,23 @@ export const QRPosterModal: React.FC<QRPosterModalProps> = ({
           {/* Printable Poster Sheet */}
           <div className="lg:col-span-7 flex justify-center">
             <div className="print-poster-sheet w-full max-w-md rounded-2xl bg-white border-2 border-emerald-800 overflow-hidden shadow-sm">
-              <div className="bg-emerald-800 text-white px-6 py-5 text-center space-y-1">
-                <p className="text-xs font-semibold text-emerald-200">{copy.kicker}</p>
-                <h3 className="font-display text-2xl font-extrabold tracking-tight">
-                  SayurMampir
-                </h3>
-                <p className="text-xs text-emerald-50">
-                  {areaName.trim() || 'Sayur Keliling Ala Ojol'}
-                </p>
+              <div className="bg-emerald-800 text-white px-6 py-5 flex items-center justify-center gap-4">
+                <div className="w-16 h-16 rounded-full bg-white p-1.5 shadow-sm shrink-0 flex items-center justify-center">
+                  <img
+                    src="./logo-sayurmampir.png"
+                    alt="Logo SayurMampir"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="text-left space-y-0.5">
+                  <p className="text-xs font-semibold text-emerald-200">{copy.kicker}</p>
+                  <h3 className="font-display text-2xl font-extrabold tracking-tight">
+                    SayurMampir
+                  </h3>
+                  <p className="text-xs text-emerald-50">
+                    {areaName.trim() || 'Sayur Keliling Ala Ojol'}
+                  </p>
+                </div>
               </div>
 
               <div className="p-6 text-center space-y-5">

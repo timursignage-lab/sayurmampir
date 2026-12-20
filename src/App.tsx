@@ -239,13 +239,18 @@ export default function App() {
       {/* Top Bar: 3-Zone Contract */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-12 md:h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Brand Wordmark */}
+          {/* Zone 1: Brand Logo & Wordmark */}
           <button
             type="button"
             onClick={() => setActiveTab('belanja')}
-            className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-emerald-800 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 font-display text-lg sm:text-xl font-extrabold tracking-tight text-emerald-800 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            SayurMampir
+            <img
+              src="./logo-sayurmampir.png"
+              alt="Logo SayurMampir"
+              className="w-9 h-9 md:w-11 md:h-11 object-contain shrink-0"
+            />
+            <span>SayurMampir</span>
           </button>
 
           {/* Zone 2: Desktop Nav Links */}
