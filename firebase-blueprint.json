@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Profil alamat komplek pengguna SayurMampir.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "customerAddress": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "displayName", "customerAddress", "createdAt", "updatedAt"]
+    },
+    "SayurOrder": {
+      "title": "SayurOrder",
+      "description": "Order belanja sayur atau panggil mampir ke depan pagar.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "invoiceCode": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^[A-Z0-9\\-]+$" },
+        "orderType": { "type": "string", "enum": ["belanja", "panggil_mampir"] },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "address": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "vendorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "vendorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "platformFee": { "type": "number" },
+        "mitraCommission": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["COD", "QRIS"] },
+        "note": { "type": "string", "minLength": 0, "maxLength": 240 },
+        "status": { "type": "string", "enum": ["menunggu", "menuju", "sampai", "selesai", "dibatalkan"] },
+        "etaMinutes": { "type": "number" },
+        "distanceMeters": { "type": "number" },
+        "messages": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "invoiceCode", "orderType", "customerName", "address",
+        "vendorId", "vendorName", "items", "subtotal", "deliveryFee",
+        "platformFee", "mitraCommission", "total", "paymentMethod", "note",
+        "status", "etaMinutes", "distanceMeters", "messages", "createdAt", "updatedAt"
+      ]
+    },
+    "OwnerLedgerEntry": {
+      "title": "OwnerLedgerEntry",
+      "description": "Buku kas pendapatan pemilik platform SayurMampir.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "source": { "type": "string", "enum": ["biaya_layanan", "komisi_mitra", "langganan_prioritas", "kulakan_grosir", "iklan_umkm"] },
+        "label": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "detail": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "amount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "source", "label", "detail", "amount", "createdAt"]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Pengaturan biaya layanan, komisi mitra, dan sponsor UMKM.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerServiceFee": { "type": "number" },
+        "mitraCommissionPerOrder": { "type": "number" },
+        "priorityWeeklyFee": { "type": "number" },
+        "umkmPromoTitle": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "umkmPromoWeeklyFee": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "buyerServiceFee", "mitraCommissionPerOrder", "priorityWeeklyFee", "umkmPromoTitle", "umkmPromoWeeklyFee", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserWorkspace" },
+      "description": "Profil pengguna."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/SayurOrder" },
+      "description": "Order belanja dan panggil mampir abang sayur."
+    },
+    "/users/{userId}/ledger/{entryId}": {
+      "schema": { "$ref": "#/entities/OwnerLedgerEntry" },
+      "description": "Kas pendapatan pemilik platform."
+    },
+    "/users/{userId}/config/{configId}": {
+      "schema": { "$ref": "#/entities/PlatformConfig" },
+      "description": "Konfigurasi tarif platform."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Remix Pengingat Ramadan",
+  "description": "Pengingat jadwal imsak, sholat Kemenag, alarm sahur, hitung mundur berbuka, dan hadis harian ramah orang tua.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
